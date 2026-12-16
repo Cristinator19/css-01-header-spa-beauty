@@ -21,13 +21,13 @@
             <nav>
                 <ul>
                     <!-- Marco Home como la página actual para los lectores de pantalla. -->
-                    <li><a href="./index.html" aria-current="page">Home</a></li>
+                    <li data-texto="Home"><a href="./index.html" aria-current="page">Home</a></li>
 
                     <!-- Dejo estos enlaces con # porque el ejercicio solo incluye la portada. -->
-                    <li><a href="#">About</a></li>
-                    <li><a href="#">Services</a></li>
-                    <li><a href="#">Facilities</a></li>
-                    <li>
+                    <li data-texto="About"><a href="#">About</a></li>
+                    <li data-texto="Services"><a href="#">Services</a></li>
+                    <li data-texto="Facilities"><a href="#">Facilities</a></li>
+                    <li data-texto="More">
                         <a href="#">
                             More
                             <img src="assets/flecha-abajo.svg" alt="">
@@ -52,7 +52,7 @@
             </div>
 
             <!-- Aunque Sign Up parezca un botón, lo dejo como enlace porque llevaría al registro. -->
-            <div class="header-auth">
+            <div class="header-sesion">
                 <a class="sign-in" href="#">Sign In</a>
                 <a class="sign-up" href="#">Sign Up</a>
             </div>
