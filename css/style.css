@@ -1,0 +1,68 @@
+/* Uso la misma familia para los tres archivos. El navegador elige el archivo según el peso. */
+@font-face {
+    font-family: "Poppins";
+    src: url("../assets/fonts/poppins-400.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap; /*Permite mostrar el texto mientras se carga la fuente.*/
+}
+
+@font-face {
+    font-family: "Poppins";
+    src: url("../assets/fonts/poppins-500.woff2") format("woff2");
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Poppins";
+    src: url("../assets/fonts/poppins-700.woff2") format("woff2");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* Guardo aquí los colores para no repetir los códigos por toda la hoja. */
+:root {
+    --color-azul: #264065;
+    --color-menta: #a9d6cb;
+    --color-crema: #faf8f5;
+    --color-blanco: #fff;
+}
+
+/* Subo el interlineado porque con el reset las líneas quedan muy juntas. */
+body {
+    font-family: "Poppins", sans-serif;
+    color: var(--color-azul);
+    line-height: 1.5;
+}
+
+/* Así los botones también usan la fuente que he elegido para el resto de la página. */
+button {
+    font: inherit;
+}
+
+/* El reset quita la negrita. La recupero en el título y en las firmas de los testimonios. */
+h1,
+.testimonial figcaption {
+    font-weight: 700;
+}
+
+/* Las cifras tienen algo más de grosor que el texto de debajo. */
+.stat-value {
+    font-weight: 500;
+}
+
+/* La foto original es bastante grande. Así se ajusta al ancho disponible sin deformarse. */
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+/* En el diseño quedan 160 px a cada lado. Uso el mismo ancho para alinear el logo y el título. */
+.container {
+    max-width: 1600px;
+    margin-inline: auto;
+}
