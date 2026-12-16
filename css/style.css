@@ -29,6 +29,12 @@
     --color-menta: #a9d6cb;
     --color-crema: #faf8f5;
     --color-blanco: #fff;
+
+    /* El verde empieza justo donde termina la primera columna del menú. */
+    --corte: 66.93%;
+
+    /* En una pantalla de 1920 px dejo unos 160 px a cada lado. */
+    --margen: 8.33vw;
 }
 
 /* Subo el interlineado porque con el reset las líneas quedan muy juntas. */
@@ -36,6 +42,21 @@ body {
     font-family: "Poppins", sans-serif;
     color: var(--color-azul);
     line-height: 1.5;
+
+    /* Pongo el fondo en el body para que cubra también los márgenes de la cabecera. */
+    background-color: var(--color-blanco);
+
+    /* En el PDF el verde empieza en el píxel 1285 de 1920. Repito el porcentaje para que los colores no se mezclen.
+    (1285 / 1920) × 100 = 66,93 % */
+    background-image: linear-gradient(
+        to right,
+        var(--color-crema) var(--corte),
+        var(--color-menta) var(--corte)
+    );
+
+    /* Dejo el resto de la página en blanco a partir de los 820 px. */
+    background-size: 100% 820px;
+    background-repeat: no-repeat;
 }
 
 /* Así los botones también usan la fuente que he elegido para el resto de la página. */
@@ -61,8 +82,106 @@ img {
     height: auto;
 }
 
-/* En el diseño quedan 160 px a cada lado. Uso el mismo ancho para alinear el logo y el título. */
+/* Mantengo el título y el logo alineados incluso al estrechar la ventana. */
 .container {
-    max-width: 1600px;
-    margin-inline: auto;
+    margin-inline: var(--margen);
+}
+
+/* Cabecera */
+
+/* Divido la cabecera en dos zonas. La de la derecha ocupa lo que sobra. */
+header {
+    display: grid;
+    grid-template-columns: var(--corte) 1fr;
+    align-items: center;
+    min-height: 120px;
+    padding-block: 16px;
+}
+
+.header-left,
+.header-right,
+header nav ul,
+header nav a,
+.header-actions,
+.header-auth {
+    display: flex;
+    align-items: center;
+}
+
+/* Si no cabe todo, prefiero que baje a otra fila dentro de su color. */
+.header-left,
+.header-right,
+header nav ul,
+.header-actions,
+.header-auth {
+    flex-wrap: wrap;
+    row-gap: 12px;
+}
+
+.header-left {
+    padding-left: var(--margen);
+    padding-right: 16px;
+    column-gap: 166px;
+}
+
+.header-right {
+    justify-content: flex-end;
+    padding-left: 16px;
+    padding-right: var(--margen);
+    column-gap: 74px;
+}
+
+header nav ul,
+.header-auth {
+    column-gap: 56px;
+}
+
+header nav a {
+    gap: 8px;
+}
+
+.header-actions {
+    column-gap: 32px;
+}
+
+/* Quito el relleno del navegador para medir la separación desde el borde de cada icono. */
+.header-actions button {
+    padding: 0;
+    border: 0;
+    background: transparent;
+}
+
+.header-auth a {
+    white-space: nowrap;
+}
+
+/* Cuando hay menos sitio, reduzco los márgenes y acerco los enlaces. */
+@media (max-width: 1750px) {
+    :root {
+        --margen: 3vw;
+    }
+
+    .header-left {
+        column-gap: 64px;
+    }
+
+    .header-right {
+        column-gap: 32px;
+    }
+
+    header nav ul,
+    .header-auth {
+        column-gap: 24px;
+    }
+}
+
+/* En pantallas más pequeñas dejo algo de espacio entre los botones, sin apretarlos del todo. */
+@media (max-width: 1200px) {
+    .header-left,
+    .header-right,
+    header nav ul,
+    .header-auth,
+    .header-actions {
+        column-gap: 12px;
+    }
 }

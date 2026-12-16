@@ -10,46 +10,52 @@
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <header class="container">
-        <!-- Al pulsar el logo vuelvo al inicio. -->
-        <a href="./index.html">
-            <img src="assets/logo-glowqueen.svg" alt="GlowQueen home">
-        </a>
+    <header>
+        <!-- Dejo el logo y el menú juntos para que no se salgan de la zona crema. -->
+        <div class="header-left">
+            <!-- Al pulsar el logo vuelvo al inicio. -->
+            <a href="./index.html">
+                <img src="assets/logo-glowqueen.svg" alt="GlowQueen home">
+            </a>
 
-        <nav>
-            <ul>
-                <!-- Marco Home como la página actual para los lectores de pantalla. -->
-                <li><a href="./index.html" aria-current="page">Home</a></li>
+            <nav>
+                <ul>
+                    <!-- Marco Home como la página actual para los lectores de pantalla. -->
+                    <li><a href="./index.html" aria-current="page">Home</a></li>
 
-                <!-- Dejo estos enlaces con # porque el ejercicio solo incluye la portada. -->
-                <li><a href="#">About</a></li>
-                <li><a href="#">Services</a></li>
-                <li><a href="#">Facilities</a></li>
-                <li>
-                    <a href="#">
-                        More
-                        <img src="assets/flecha-abajo.svg" alt="">
-                    </a>
-                </li>
-            </ul>
-        </nav>
-
-        <!-- Agrupo la lupa y la bolsa para ajustar la separación entre ellas. -->
-        <div class="header-actions">
-            <!-- Como los botones solo llevan un icono, les doy un nombre con aria-label. -->
-            <button type="button" aria-label="Search">
-                <img src="assets/buscar.svg" alt="">
-            </button>
-
-            <button type="button" aria-label="Shopping bag">
-                <img src="assets/bolsa.svg" alt="">
-            </button>
+                    <!-- Dejo estos enlaces con # porque el ejercicio solo incluye la portada. -->
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">Services</a></li>
+                    <li><a href="#">Facilities</a></li>
+                    <li>
+                        <a href="#">
+                            More
+                            <img src="assets/flecha-abajo.svg" alt="">
+                        </a>
+                    </li>
+                </ul>
+            </nav>
         </div>
 
-        <!-- Aunque Sign Up parezca un botón, lo dejo como enlace porque llevaría al registro. -->
-        <div class="header-auth">
-            <a class="sign-in" href="#">Sign In</a>
-            <a class="sign-up" href="#">Sign Up</a>
+        <!-- La lupa, la bolsa y los enlaces de acceso comparten la zona verde. -->
+        <div class="header-right">
+            <!-- Agrupo la lupa y la bolsa para ajustar la separación entre ellas. -->
+            <div class="header-actions">
+                <!-- Como los botones solo llevan un icono, les doy un nombre con aria-label. -->
+                <button type="button" aria-label="Search">
+                    <img src="assets/buscar.svg" alt="">
+                </button>
+
+                <button type="button" aria-label="Shopping bag">
+                    <img src="assets/bolsa.svg" alt="">
+                </button>
+            </div>
+
+            <!-- Aunque Sign Up parezca un botón, lo dejo como enlace porque llevaría al registro. -->
+            <div class="header-auth">
+                <a class="sign-in" href="#">Sign In</a>
+                <a class="sign-up" href="#">Sign Up</a>
+            </div>
         </div>
     </header>
 
