@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GlowQueen | Spa &amp; Beauty</title>
+
+    <!-- Primero aplicamos el reset y después los estilos de GlowQueen. -->
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <!-- El logotipo enlaza con la página de inicio. -->
+        <a href="./index.html">
+            <!-- El texto alternativo identifica la marca y el destino del enlace. -->
+            <img src="assets/logo-glowqueen.svg" alt="GlowQueen home">
+        </a>
+
+        <!-- Navegación principal de GlowQueen. -->
+        <nav>
+            <ul>
+                <!-- aria-current indica que estamos en la página de inicio. -->
+                <li><a href="./index.html" aria-current="page">Home</a></li>
+
+                <!-- Usamos # como destino provisional en esta maqueta estática. -->
+                <li><a href="#">About</a></li>
+                <li><a href="#">Services</a></li>
+                <li><a href="#">Facilities</a></li>
+                <li>
+                    <a href="#">
+                        More
+                        <!-- La flecha es decorativa, por eso dejamos el alt vacío. -->
+                        <img src="assets/flecha-abajo.svg" alt="">
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Agrupamos los botones para poder alinearlos juntos con CSS. -->
+        <div class="header-actions">
+            <!-- aria-label da nombre a cada botón y alt vacío evita repetirlo. -->
+            <button type="button" aria-label="Search">
+                <img src="assets/buscar.svg" alt="">
+            </button>
+
+            <button type="button" aria-label="Shopping bag">
+                <img src="assets/bolsa.svg" alt="">
+            </button>
+        </div>
+
+        <!-- Los destinos son provisionales porque la maqueta no incluye formularios de acceso ni registro. -->
+        <div class="header-auth">
+            <!-- Con CSS subrayaremos el acceso y daremos al registro aspecto de botón. -->
+            <a class="sign-in" href="#">Sign In</a>
+            <a class="sign-up" href="#">Sign Up</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- El hero presenta la propuesta del spa al inicio de la página. -->
+        <section class="hero">
+            <!-- Agrupamos el texto para controlar su ancho con CSS. -->
+            <div class="hero-content">
+                <!-- El h1 identifica el título principal de la página. -->
+                <h1>Bring back the beauty and glow of your skin</h1>
+
+                <!-- El párrafo describe los tratamientos que ofrece GlowQueen. -->
+                <p>We provide you various treatments from head to toe using the best product, advanced technology, and affordable price</p>
+
+                <!-- Agrupamos los botones para alinearlos en una fila con CSS. -->
+                <div class="hero-actions">
+                    <button type="button" class="book-now">Book Now</button>
+
+                    <!-- El texto ya describe la acción, así que el icono lleva alt vacío. -->
+                    <button type="button" class="watch-video">
+                        <img src="assets/reproducir.svg" alt="">
+                        Watch Video
+                    </button>
+                </div>
+
+                <!-- Cada elemento de la lista reúne una cifra y su descripción. -->
+                <ul class="hero-stats">
+                    <!-- Los iconos son decorativos porque el texto ya explica cada dato. -->
+                    <li>
+                        <img src="assets/tratamiento.svg" alt="">
+                        <span class="stat-value">15+</span>
+                        <span class="stat-label">Special Treatment</span>
+                    </li>
+                    <li>
+                        <img src="assets/loto.svg" alt="">
+                        <span class="stat-value">25+</span>
+                        <span class="stat-label">Professional Therapist</span>
+                    </li>
+                    <li>
+                        <img src="assets/crema.svg" alt="">
+                        <span class="stat-value">100%</span>
+                        <span class="stat-label">Herbal Cream Formula</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Separamos las imágenes del texto para poder colocarlas a la derecha con CSS. -->
+            <div class="hero-visual">
+                <!-- La flor es decorativa. Con CSS irá detrás de la modelo al 5 % de opacidad. -->
+                <img class="hero-flower" src="assets/flor-fondo.svg" alt="">
+
+                <!-- El fondo transparente del WebP permite ver la flor detrás de la modelo. -->
+                <img class="hero-model" src="assets/modelo.webp" alt="Woman gently touching her cheek">
+
+                <!-- Cada figura agrupa la cita con el nombre de quien la firma. -->
+                <figure class="testimonial">
+                    <!-- Las comillas son decorativas. El texto de la cita va en blockquote. -->
+                    <img src="assets/comillas.svg" alt="">
+                    <blockquote>
+                        <p>I have a regular schedule to take treatment from GlowQueen, they gave me the best service and treatment ever to maintain the beauty and health of my skin</p>
+                    </blockquote>
+                    <figcaption>Sophia Princeton</figcaption>
+                </figure>
+
+                <!-- Reutilizamos la clase para que las dos tarjetas compartan estilos. -->
+                <figure class="testimonial">
+                    <img src="assets/comillas.svg" alt="">
+                    <blockquote>
+                        <p>For the past few years, I've had a hard time finding the right place for skin care to deal with my complicated skin condition, thank God I found GlowQueen to treat my skin</p>
+                    </blockquote>
+                    <figcaption>Tamara Jules</figcaption>
+                </figure>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
