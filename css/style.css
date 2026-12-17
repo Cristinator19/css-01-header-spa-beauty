@@ -30,6 +30,7 @@
     --color-verde-oscuro: #176653;
     --color-crema: #faf8f5;
     --color-blanco: #fff;
+    --color-gris: #909090;
 
     /* El verde empieza justo donde termina la primera columna del menú. */
     --corte: 66.93%;
@@ -115,7 +116,7 @@ header nav a,
 header nav ul,
 .header-actions,
 .header-sesion {
-    flex-wrap: wrap;
+    flex-wrap: wrap; /*permite que los botones pasen a otra fila cuando no tengan suficiente espacio horizontal.*/
     row-gap: 12px;
 }
 
@@ -138,8 +139,18 @@ header a {
     text-decoration: none;
 }
 
+/* Al pasar el ratón por el logo lo agrando un poco para que se note que lleva al inicio. */
+.header-left > a {
+    transition: transform 0.2s;
+}
+
+.header-left > a:hover,
+.header-left > a:focus-visible {
+    transform: scale(1.03);
+}
+
 header nav ul {
-    column-gap: 56px;
+    column-gap: 53px;
     font-size: 18px;
 }
 
@@ -281,5 +292,322 @@ header button:focus-visible {
     header nav ul,
     .header-sesion {
         font-size: 16px;
+    }
+}
+
+/* Hero */
+
+/* Dejo una mitad para el texto y la otra para la foto. */
+.hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}
+
+/* Alineo el título con el logo y dejo espacio debajo de la cabecera. */
+.hero-content {
+    padding-top: 80px;
+    max-width: 760px;
+}
+
+/* Aprovecho el ancho del bloque para que el título se reparta en dos líneas sin usar un br. */
+.hero-content h1 {
+    font-size: 64px;
+    line-height: 80px;
+    margin-bottom: 32px;
+}
+
+/* Aplico el gris solo a la descripción para no cambiar los párrafos de los testimonios. */
+.hero-content > p {
+    color: var(--color-gris);
+    font-size: 24px;
+    line-height: 40px;
+    margin-bottom: 56px;
+}
+
+/* Al estrechar la ventana reduzco la letra y el espacio entre líneas. */
+@media (max-width: 1600px) {
+    .hero-content h1 {
+        font-size: 48px;
+        line-height: 60px;
+    }
+
+    .hero-content > p {
+        font-size: 20px;
+        line-height: 32px;
+    }
+}
+
+@media (max-width: 1200px) {
+    .hero-content h1 {
+        font-size: 36px;
+        line-height: 45px;
+        margin-bottom: 20px;
+    }
+
+    .hero-content > p {
+        font-size: 18px;
+        line-height: 28px;
+        margin-bottom: 32px;
+    }
+}
+
+/* Centro los dos botones en la misma fila. Si no caben, dejo que el segundo baje. */
+.hero-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 48px;
+}
+
+.hero-actions button {
+    border: 0;
+    cursor: pointer;
+    font-size: 18px;
+    line-height: 24px;
+}
+
+/* Le doy la misma altura y el mismo color que a Sign Up. */
+.book-now {
+    padding: 18px 46px;
+    border-radius: 30px;
+    background-color: var(--color-azul);
+    color: var(--color-blanco);
+    transition: background-color 0.2s;
+}
+
+.book-now:hover,
+.book-now:focus-visible {
+    background-color: var(--color-verde-oscuro);
+}
+
+/* Dejo transparente el botón para que solo se vea el círculo del icono. */
+.watch-video {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 0;
+    background: transparent;
+    color: var(--color-azul);
+    transition: color 0.2s;
+}
+
+/* El icono mide 24 px. Con 12 px de relleno a cada lado el círculo mide 48 px. */
+.watch-video img {
+    width: 48px;
+    height: 48px;
+    padding: 12px;
+    border-radius: 50%;
+    background-color: var(--color-blanco);
+    box-shadow: 0 16px 32px rgba(38, 64, 101, 0.2);
+}
+
+.watch-video:hover,
+.watch-video:focus-visible {
+    color: var(--color-verde-oscuro);
+    text-decoration: underline;
+}
+
+/* Así veo qué botón he seleccionado con el tabulador. */
+.hero-actions button:focus-visible {
+    outline: 2px solid var(--color-azul);
+    outline-offset: 4px;
+}
+
+/* En pantallas estrechas acerco los botones y reduzco el relleno de Book Now. */
+@media (max-width: 1200px) {
+    .hero-actions {
+        gap: 20px;
+    }
+
+    .book-now {
+        padding-inline: 24px;
+    }
+}
+
+/* Estadísticas */
+
+/* Reparto la tarjeta en tres columnas iguales y la dejo por delante de la foto. */
+.hero-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    max-width: 643px;
+    margin-top: 90px;
+    padding: 32px 0;
+    background-color: var(--color-blanco);
+    border-radius: 16px;
+    z-index: 1;
+    position: relative;
+}
+
+/* Dentro de cada columna coloco el icono, la cifra y el texto uno debajo de otro. */
+.hero-stats li {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+/* El SVG mide 56 px. Con 8 px de relleno a cada lado completo el círculo de 72 px. */
+.hero-stats img {
+    width: 72px;
+    height: 72px;
+    padding: 8px;
+    background-color: var(--color-menta);
+    border-radius: 50%;
+    margin-bottom: 24px;
+}
+
+.stat-value {
+    font-size: 36px;
+    margin-bottom: 16px;
+}
+
+.stat-label {
+    max-width: 145px;
+    color: var(--color-gris);
+    font-size: 18px;
+}
+
+/* Al estrechar la pantalla reduzco la tarjeta para que no tape el hombro de la modelo. */
+@media (max-width: 1440px) {
+    .hero-stats {
+        max-width: 85%;
+        margin-top: 48px;
+        padding: 24px 0;
+    }
+
+    .hero-stats img {
+        width: 56px;
+        height: 56px;
+        margin-bottom: 12px;
+    }
+
+    .stat-value {
+        font-size: 28px;
+        margin-bottom: 8px;
+    }
+
+    .stat-label {
+        max-width: 112px;
+        font-size: 14px;
+    }
+}
+
+/* Cuando la foto baja, puedo aprovechar todo el ancho para las cifras. */
+@media (max-width: 900px) {
+    .hero-stats {
+        max-width: 100%;
+    }
+}
+
+/* En el PDF la modelo ocupa parte de la mitad izquierda.
+   Amplío el marco hacia ese lado y mantengo la proporción de 1000 x 960. */
+.hero-art {
+    /* Evito que la parte transparente de la foto bloquee los botones. */
+    pointer-events: none;
+    position: relative;
+    margin-left: -25%;
+    aspect-ratio: 1000 / 960;
+    overflow: hidden;
+}
+
+/* Dejo la flor detrás de la foto y apenas visible, como en el diseño. */
+.hero-flower {
+    position: absolute;
+    left: 45%;
+    width: 47%;
+    opacity: 0.05;
+}
+
+/* El WebP tiene mucho espacio transparente. Lo amplío y lo desplazo
+   dentro del marco para que la cara quede a la altura del título. */
+.hero-model {
+    position: absolute;
+    width: 164%;
+    max-width: none;
+    left: -40%;
+    top: -19%;
+}
+
+/* Cuando falta espacio, paso la foto debajo del texto y la centro. */
+@media (max-width: 900px) {
+    .hero {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-content {
+        padding-top: 32px;
+    }
+
+    .hero-art {
+        margin-left: 0;
+    }
+}
+
+/* Testimonios */
+
+/* Tomo la zona de la foto como referencia para colocar las dos tarjetas. */
+.hero-visual {
+    position: relative;
+    align-self: start;
+}
+
+/* Hago transparente solo el fondo para que el texto se siga leyendo bien. */
+.testimonial {
+    position: absolute;
+    z-index: 1;
+    width: 405px;
+    padding: 24px;
+    border-radius: 16px;
+    background-color: rgba(255, 255, 255, 0.5);
+    backdrop-filter: blur(8px);
+    font-size: 18px;
+}
+
+.testimonial blockquote {
+    margin-block: 8px;
+    color: #070d15;
+}
+
+/* La primera tarjeta queda a la derecha de la cara y la segunda sobre el hombro. */
+.testimonial:first-of-type {
+    top: 32.8%;
+    right: -4.9vw;
+}
+
+.testimonial:last-of-type {
+    top: 65.3%;
+    right: 6%;
+}
+
+/* Cuando se reduce el margen exterior, acerco la primera tarjeta al borde de la foto. */
+@media (max-width: 1750px) {
+    .testimonial {
+        width: 48%;
+        padding: 16px;
+        font-size: 16px;
+    }
+
+    .testimonial:first-of-type {
+        width: 46%;
+        right: -2vw;
+    }
+}
+
+@media (max-width: 1440px) {
+    .testimonial {
+        font-size: 14px;
+    }
+}
+
+/* Si no queda sitio junto a la cara, dejo las dos opiniones debajo de la foto. */
+@media (max-width: 1200px) {
+    .testimonial,
+    .testimonial:first-of-type {
+        position: static;
+        width: 100%;
+        margin-top: 16px;
+        font-size: 16px;
+        background-color: var(--color-blanco);
     }
 }
