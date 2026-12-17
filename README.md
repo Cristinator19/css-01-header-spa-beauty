@@ -1,5 +1,7 @@
 # GlowQueen · Spa & Beauty
 
+**[Ver GlowQueen en GitHub Pages](https://cristinator19.github.io/css-01-header-spa-beauty/)**
+
 He maquetado la cabecera y la sección de presentación de GlowQueen con HTML y CSS a partir de un diseño de Figma. Tomé como referencia la versión de escritorio de **1920 × 1080 px**.
 
 ![Cabecera de GlowQueen con el menú, la imagen de la modelo, las estadísticas y dos testimonios](docs/glowqueen.webp)
